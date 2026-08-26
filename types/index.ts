@@ -40,19 +40,30 @@ export type ExperienceCategory =
   | "bird-watching"
   | "nature";
 
+export interface ItineraryDay {
+  day: number;
+  title: string;
+  description: string;
+  highlights: string[];
+}
+
 export interface SafariPackage {
   id: string;
   name: string;
   slug: string;
   destination: string;
+  country: string;
   description: string;
-  image: string;
+  heroImage: string;
+  gallery: string[];
   duration: string;
   price?: number;
   currency?: string;
   experiences: string[];
   tags: string[];
   featured: boolean;
+  highlights: string[];
+  itinerary: ItineraryDay[];
 }
 
 export interface Testimonial {

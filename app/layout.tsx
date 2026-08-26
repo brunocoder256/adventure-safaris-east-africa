@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import { Navbar } from "@/components/navigation";
+import { Footer } from "@/components/footer";
+import { FloatingWhatsApp } from "@/components/whatsapp";
 import { SmoothScroll } from "@/components/animations/SmoothScroll";
 import "./globals.css";
 
@@ -84,8 +86,41 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <SmoothScroll>
           <Navbar />
-          {children}
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <FloatingWhatsApp />
         </SmoothScroll>
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "TravelAgency",
+              name: "Adventure Safaris East Africa",
+              description:
+                "Premium safari experiences across Uganda, Kenya, Tanzania and Rwanda.",
+              url: "https://adventuresafariseastafrica.com",
+              telephone: "+256700000000",
+              email: "info@adventuresafariseastafrica.com",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Kampala",
+                addressCountry: "UG",
+              },
+              areaServed: [
+                { "@type": "Country", name: "Uganda" },
+                { "@type": "Country", name: "Kenya" },
+                { "@type": "Country", name: "Tanzania" },
+                { "@type": "Country", name: "Rwanda" },
+              ],
+              sameAs: [
+                "https://instagram.com/adventuresafariseastafrica",
+                "https://facebook.com/adventuresafariseastafrica",
+              ],
+            }),
+          }}
+        />
       </body>
     </html>
   );

@@ -2,6 +2,7 @@ import { HeroExperience } from "@/components/hero/HeroExperience";
 import { AfricaReveal } from "@/components/story/AfricaReveal";
 import { EastAfricaReveal } from "@/components/story/EastAfricaReveal";
 import { DestinationsSection } from "@/components/destinations/DestinationsSection";
+import { SafarisSection } from "@/components/safari/SafarisSection";
 import { ExperiencesSection } from "@/components/experiences/ExperiencesSection";
 import { FinalCTA } from "@/components/cta/FinalCTA";
 
@@ -12,6 +13,7 @@ export default function Home() {
       <AfricaReveal />
       <EastAfricaReveal />
       <DestinationsSection />
+      <SafarisSection />
       <ExperiencesSection />
       <FinalCTA />
     </div>
