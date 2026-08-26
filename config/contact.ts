@@ -1,6 +1,6 @@
 export const contact = {
-  whatsapp: "+256700000000",
-  phone: "+256700000000",
+  whatsapp: "+256761890792",
+  phone: "+256761890792",
   email: "info@adventuresafariseastafrica.com",
   address: "Kampala, Uganda",
   social: {

@@ -77,7 +77,7 @@ export function BottomNav() {
               aria-current={active ? "page" : undefined}
             >
               {tab.icon(active)}
-              <span className={`text-[10px] font-medium tracking-wide ${active ? "text-gold-400" : ""}`}>
+              <span className={`text-[10px] font-medium tracking-wide ${active ? "text-gold-400" : "text-white"}`}>
                 {tab.label}
               </span>
             </Link>
