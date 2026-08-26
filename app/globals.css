@@ -71,7 +71,7 @@
   /* Semantic */
   --color-background: #f5f0e8;
   --color-foreground: #1a1a1a;
-  --color-muted: #7a6e62;
+  --color-muted: #5c5248;
   --color-border: #e2d8c8;
   --color-surface: #ffffff;
   --color-surface-elevated: #f9f7f2;
@@ -319,21 +319,6 @@ body {
   color: var(--color-forest-950);
 }
 
-/* Hide default cursor on desktop when custom cursor is active */
-@media (hover: hover) and (pointer: fine) {
-  body {
-    cursor: none;
-  }
-  a, button, [role='button'], input, textarea {
-    cursor: none;
-  }
-}
-
-/* Smooth scroll for anchors */
-html {
-  scroll-behavior: smooth;
-}
-
 /* Subtle glow effect for gold elements */
 .glow-gold {
   box-shadow: 0 0 20px rgba(201, 168, 76, 0.3), 0 0 40px rgba(201, 168, 76, 0.1);
@@ -469,7 +454,7 @@ h1, h2, h3, h4, h5, h6 {
 .body-lead {
   font-size: var(--text-body-lg);
   line-height: var(--leading-body);
-  color: var(--color-muted);
+  color: var(--color-charcoal-600);
 }
 
 .body-small {

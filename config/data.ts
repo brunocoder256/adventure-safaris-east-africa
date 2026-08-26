@@ -352,6 +352,5 @@ export const navigation: NavigationItem[] = [
   { label: "Destinations", href: "#destinations" },
   { label: "Safaris", href: "#safaris" },
   { label: "Experiences", href: "#experiences" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Contact", href: "/contact" },
 ];

@@ -36,7 +36,7 @@ export function FullScreenImage({
   return (
     <section
       ref={ref}
-      className="relative h-[80svh] md:h-[100svh] overflow-hidden"
+      className="relative h-[50svh] md:h-[60svh] overflow-hidden"
       aria-label={alt}
     >
       <motion.div className="absolute inset-0" style={{ y, opacity }}>

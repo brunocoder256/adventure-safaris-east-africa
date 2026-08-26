@@ -110,6 +110,7 @@ export function Earth() {
 
   useFrame((_, delta) => {
     if (meshRef.current) {
+      meshRef.current.rotation.y += delta * 0.15;
       const mat = meshRef.current.material as THREE.ShaderMaterial;
       if (mat.uniforms) {
         mat.uniforms.uTime.value += delta;

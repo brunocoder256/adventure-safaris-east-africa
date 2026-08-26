@@ -21,11 +21,7 @@ export function DesktopNav({ items, className = "", scrolled }: DesktopNavProps)
             relative px-4 py-2 text-body-sm font-medium
             transition-colors duration-fast
             rounded-full
-            ${
-              scrolled
-                ? "text-white/80 hover:text-white hover:bg-white/10"
-                : "text-white/80 hover:text-white hover:bg-white/10"
-            }
+            text-white/80 hover:text-white hover:bg-white/10
           `}
         >
           {item.label}
