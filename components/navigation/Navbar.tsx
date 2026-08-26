@@ -60,7 +60,7 @@ export function Navbar() {
           {/* Logo */}
           <Link
             href="/"
-            className="relative z-10 flex-shrink-0"
+            className="relative z-10 flex-shrink-0 h-10 w-10 md:h-12 md:w-12 rounded-full bg-white flex items-center justify-center p-1.5"
             aria-label="Adventure Safaris East Africa — Home"
           >
             <Image
@@ -68,11 +68,7 @@ export function Navbar() {
               alt="Adventure Safaris East Africa"
               width={140}
               height={40}
-              className={`
-                h-8 w-auto md:h-10
-                transition-all duration-normal
-                ${scrolled ? "" : "brightness-0 invert"}
-              `}
+              className="h-full w-auto object-contain"
               priority
             />
           </Link>
