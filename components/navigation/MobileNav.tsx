@@ -17,7 +17,7 @@ export function MobileNav({ isOpen, onOpen, scrolled }: MobileNavProps) {
         lg:hidden
         ${
           scrolled
-            ? "text-forest-900 hover:bg-forest-100"
+            ? "text-white hover:bg-white/10"
             : "text-white hover:bg-white/10"
         }
       `}
@@ -26,8 +26,8 @@ export function MobileNav({ isOpen, onOpen, scrolled }: MobileNavProps) {
       aria-controls="mobile-menu"
     >
       <svg
-        width="22"
-        height="22"
+        width="24"
+        height="24"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"

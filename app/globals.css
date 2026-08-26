@@ -319,6 +319,26 @@ body {
   color: var(--color-forest-950);
 }
 
+/* Hide default cursor on desktop when custom cursor is active */
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  a, button, [role='button'], input, textarea {
+    cursor: none;
+  }
+}
+
+/* Smooth scroll for anchors */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Subtle glow effect for gold elements */
+.glow-gold {
+  box-shadow: 0 0 20px rgba(201, 168, 76, 0.3), 0 0 40px rgba(201, 168, 76, 0.1);
+}
+
 /* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 8px;
@@ -439,10 +459,10 @@ h1, h2, h3, h4, h5, h6 {
 .overline {
   font-family: var(--font-body), sans-serif;
   font-size: var(--text-caption);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-widest);
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-gold-500);
 }
 
 /* Body text variants */

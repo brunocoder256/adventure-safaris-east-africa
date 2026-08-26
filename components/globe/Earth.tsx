@@ -65,36 +65,42 @@ export function Earth() {
           float continent = fbm(uv * 6.0 + vec2(1.5, 0.8));
           continent = smoothstep(0.35, 0.55, continent);
 
-          vec3 deepOcean = vec3(0.02, 0.06, 0.12);
-          vec3 lowland = vec3(0.12, 0.22, 0.1);
-          vec3 highland = vec3(0.18, 0.28, 0.12);
-          vec3 mountain = vec3(0.35, 0.3, 0.2);
+          vec3 deepOcean = vec3(0.03, 0.08, 0.18);
+          vec3 shallowOcean = vec3(0.05, 0.12, 0.25);
+          vec3 lowland = vec3(0.15, 0.28, 0.12);
+          vec3 highland = vec3(0.22, 0.35, 0.15);
+          vec3 mountain = vec3(0.4, 0.35, 0.22);
 
           float elevation = fbm(uv * 12.0 + vec2(3.0, 1.5));
           vec3 landColor = mix(lowland, highland, smoothstep(0.3, 0.6, elevation));
           landColor = mix(landColor, mountain, smoothstep(0.65, 0.85, elevation));
 
           float lat = abs(uv.y - 0.5) * 2.0;
-          float ice = smoothstep(0.8, 0.95, lat);
-          vec3 iceColor = vec3(0.85, 0.88, 0.9);
+          float ice = smoothstep(0.82, 0.95, lat);
+          vec3 iceColor = vec3(0.88, 0.91, 0.93);
 
-          vec3 baseColor = mix(deepOcean, landColor, continent);
-          baseColor = mix(baseColor, iceColor, ice * 0.7);
+          vec3 waterColor = mix(deepOcean, shallowOcean, fbm(uv * 8.0 + vec2(0.5, 0.3)) * 0.5);
+          vec3 baseColor = mix(waterColor, landColor, continent);
+          baseColor = mix(baseColor, iceColor, ice * 0.75);
 
           float diffuse = max(dot(vNormal, uLightDirection), 0.0);
-          float ambient = 0.15;
-          float lightIntensity = ambient + diffuse * 0.85;
+          float ambient = 0.12;
+          float lightIntensity = ambient + diffuse * 0.88;
 
           vec3 lit = baseColor * lightIntensity;
 
           vec3 viewDir = normalize(-vPosition);
           vec3 halfDir = normalize(uLightDirection + viewDir);
-          float spec = pow(max(dot(vNormal, halfDir), 0.0), 64.0);
+          float spec = pow(max(dot(vNormal, halfDir), 0.0), 48.0);
           float oceanMask = 1.0 - continent;
-          lit += vec3(0.15, 0.2, 0.25) * spec * oceanMask * 0.5;
+          lit += vec3(0.18, 0.25, 0.35) * spec * oceanMask * 0.6;
 
-          float terminator = smoothstep(-0.1, 0.1, dot(vNormal, uLightDirection));
-          lit *= mix(0.3, 1.0, terminator);
+          float terminator = smoothstep(-0.08, 0.08, dot(vNormal, uLightDirection));
+          lit *= mix(0.25, 1.0, terminator);
+
+          float fresnel = 1.0 - max(dot(viewDir, vNormal), 0.0);
+          fresnel = pow(fresnel, 2.5);
+          lit += vec3(0.1, 0.15, 0.2) * fresnel * 0.15;
 
           gl_FragColor = vec4(lit, 1.0);
         }
@@ -104,7 +110,6 @@ export function Earth() {
 
   useFrame((_, delta) => {
     if (meshRef.current) {
-      meshRef.current.rotation.y += delta * 0.05;
       const mat = meshRef.current.material as THREE.ShaderMaterial;
       if (mat.uniforms) {
         mat.uniforms.uTime.value += delta;

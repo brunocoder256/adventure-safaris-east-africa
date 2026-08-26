@@ -4,6 +4,7 @@ import { Navbar } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { FloatingWhatsApp } from "@/components/whatsapp";
 import { SmoothScroll } from "@/components/animations/SmoothScroll";
+import { CustomCursor } from "@/components/ui/CustomCursor";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -85,6 +86,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <SmoothScroll>
+          <CustomCursor />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />

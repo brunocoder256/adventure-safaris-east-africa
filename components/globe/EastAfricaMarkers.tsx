@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -27,19 +27,43 @@ function latLngToVector3(
 
 function Marker({ position, color = "#c9a84c" }: MarkerProps) {
   const ref = useRef<THREE.Mesh>(null);
+  const ringRef = useRef<THREE.Mesh>(null);
 
   useFrame(({ clock }) => {
+    const t = clock.getElapsedTime();
     if (ref.current) {
-      const scale = 1 + Math.sin(clock.getElapsedTime() * 2) * 0.2;
+      const scale = 1 + Math.sin(t * 2.5) * 0.25;
       ref.current.scale.setScalar(scale);
+    }
+    if (ringRef.current) {
+      const ringScale = 1 + ((t * 0.8) % 2);
+      ringRef.current.scale.setScalar(ringScale);
+      const ringOpacity = Math.max(0, 1 - ((t * 0.8) % 2) / 2);
+      (ringRef.current.material as THREE.MeshBasicMaterial).opacity = ringOpacity * 0.6;
     }
   });
 
+  const ringMaterial = useMemo(
+    () =>
+      new THREE.MeshBasicMaterial({
+        color,
+        transparent: true,
+        opacity: 0.6,
+        side: THREE.DoubleSide,
+      }),
+    [color]
+  );
+
   return (
-    <mesh ref={ref} position={position}>
-      <sphereGeometry args={[0.03, 16, 16]} />
-      <meshBasicMaterial color={color} />
-    </mesh>
+    <group position={position}>
+      <mesh ref={ref}>
+        <sphereGeometry args={[0.035, 16, 16]} />
+        <meshBasicMaterial color={color} />
+      </mesh>
+      <mesh ref={ringRef} material={ringMaterial} rotation={[Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[0.02, 0.04, 32]} />
+      </mesh>
+    </group>
   );
 }
 
@@ -56,7 +80,7 @@ export function EastAfricaMarkers() {
       {destinations.map((dest) => (
         <Marker
           key={dest.name}
-          position={latLngToVector3(dest.lat, dest.lng, 2.02)}
+          position={latLngToVector3(dest.lat, dest.lng, 2.03)}
           label={dest.name}
         />
       ))}
