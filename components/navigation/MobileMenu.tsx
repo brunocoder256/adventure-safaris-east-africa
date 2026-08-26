@@ -109,7 +109,7 @@ export function MobileMenu({
           {/* Bottom Sheet */}
           <motion.div
             id="mobile-menu"
-            className="fixed inset-x-0 bottom-0 z-[500] lg:hidden max-h-[92vh] rounded-t-3xl bg-charcoal-950 overflow-hidden"
+            className="fixed inset-x-0 bottom-0 z-[500] lg:hidden max-h-[92vh] rounded-t-3xl bg-charcoal-950 text-white overflow-hidden"
             variants={sheetVariants}
             initial="closed"
             animate="open"
