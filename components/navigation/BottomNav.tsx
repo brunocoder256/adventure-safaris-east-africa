@@ -57,7 +57,7 @@ export function BottomNav() {
 
   return (
     <nav
-      className="fixed bottom-0 inset-x-0 z-[350] lg:hidden bg-charcoal-950/95 backdrop-blur-lg border-t border-white/8"
+      className="fixed bottom-0 inset-x-0 right-20 z-[350] lg:hidden bg-charcoal-950/95 backdrop-blur-lg border-t border-white/8"
       style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
       aria-label="Quick navigation"
     >
@@ -72,7 +72,7 @@ export function BottomNav() {
                 flex flex-col items-center justify-center gap-0.5
                 w-full h-full rounded-xl
                 transition-colors duration-fast
-                ${active ? "text-gold-400" : "text-white/50 hover:text-white/80"}
+                ${active ? "text-gold-400" : "text-white hover:text-white/80"}
               `}
               aria-current={active ? "page" : undefined}
             >
