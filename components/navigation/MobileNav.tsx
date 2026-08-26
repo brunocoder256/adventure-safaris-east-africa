@@ -33,6 +33,7 @@ export function MobileNav({ isOpen, onOpen, scrolled }: MobileNavProps) {
         stroke="currentColor"
         strokeWidth="2"
         strokeLinecap="round"
+        className="text-white"
       >
         <line x1="3" y1="6" x2="21" y2="6" />
         <line x1="3" y1="12" x2="21" y2="12" />
