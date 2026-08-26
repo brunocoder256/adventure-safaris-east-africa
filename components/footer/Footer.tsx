@@ -24,7 +24,7 @@ export function Footer() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
             {/* Brand */}
             <div className="lg:col-span-2">
-              <h2 className="font-display text-xl font-bold tracking-tight mb-2">
+              <h2 className="font-display text-xl font-bold tracking-tight mb-2 text-white">
                 ADVENTURE SAFARIS
               </h2>
               <p className="font-display text-sm text-white/50 tracking-widest uppercase mb-6">
