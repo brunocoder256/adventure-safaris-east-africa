@@ -43,7 +43,7 @@ export function Navbar() {
       <header
         className={`
           fixed top-0 left-0 right-0 z-[300]
-          transition-all duration-normal ease-default
+          transition-all duration-normal ease-default text-white
           ${
             scrolled
               ? "bg-forest-900/95 backdrop-blur-md shadow-lg border-b border-white/5"
