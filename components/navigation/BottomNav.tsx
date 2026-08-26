@@ -61,7 +61,7 @@ export function BottomNav() {
       style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
       aria-label="Quick navigation"
     >
-      <div className="flex items-center justify-around h-16 px-2">
+      <div className="flex items-center justify-around h-16 px-2" style={{ color: "white" }}>
         {tabs.map((tab) => {
           const active = isActive(tab.href);
           return (
@@ -72,12 +72,13 @@ export function BottomNav() {
                 flex flex-col items-center justify-center gap-0.5
                 w-full h-full rounded-xl
                 transition-colors duration-fast
-                ${active ? "text-gold-400" : "text-white hover:text-white/80"}
+                ${active ? "text-gold-400" : "hover:text-white/80"}
               `}
+              style={!active ? { color: "white" } : undefined}
               aria-current={active ? "page" : undefined}
             >
               {tab.icon(active)}
-              <span className={`text-[10px] font-medium tracking-wide ${active ? "text-gold-400" : "text-white"}`}>
+              <span className="text-[10px] font-medium tracking-wide" style={!active ? { color: "white" } : undefined}>
                 {tab.label}
               </span>
             </Link>
