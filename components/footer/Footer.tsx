@@ -13,6 +13,9 @@ const footerLinks = {
     { label: "Kenya", href: "/destinations/kenya" },
     { label: "Tanzania", href: "/destinations/tanzania" },
     { label: "Rwanda", href: "/destinations/rwanda" },
+    { label: "South Sudan", href: "/destinations/south-sudan" },
+    { label: "Western Congo", href: "/destinations/western-congo" },
+    { label: "Ethiopia", href: "/destinations/ethiopia" },
   ],
 };
 

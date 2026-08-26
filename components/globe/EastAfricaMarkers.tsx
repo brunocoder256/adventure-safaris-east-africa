@@ -73,6 +73,9 @@ export function EastAfricaMarkers() {
     { name: "Kenya", lat: -0.0236, lng: 37.9062 },
     { name: "Tanzania", lat: -6.369, lng: 34.8888 },
     { name: "Rwanda", lat: -1.9403, lng: 29.8739 },
+    { name: "South Sudan", lat: 4.8594, lng: 31.5713 },
+    { name: "Western Congo", lat: 1.5, lng: 29.2 },
+    { name: "Ethiopia", lat: 9.145, lng: 40.4897 },
   ];
 
   return (
