@@ -1,26 +1,458 @@
 @import "tailwindcss";
 
+/* ============================================
+   ADVENTURE SAFARIS EAST AFRICA — DESIGN SYSTEM
+   ============================================ */
+
+/* ---- Color Tokens ---- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Primary — Forest Greens */
+  --color-forest-950: #0a1f14;
+  --color-forest-900: #0d2818;
+  --color-forest-800: #1a3a2a;
+  --color-forest-700: #2d5a3f;
+  --color-forest-600: #3d7a55;
+  --color-forest-500: #4a9968;
+  --color-forest-400: #6bb584;
+  --color-forest-300: #8ecaa3;
+  --color-forest-200: #b8dfc5;
+  --color-forest-100: #dff0e5;
+  --color-forest-50: #f0f8f3;
+
+  /* Secondary — Savanna Gold */
+  --color-gold-900: #6b5421;
+  --color-gold-800: #8a6d2b;
+  --color-gold-700: #a88735;
+  --color-gold-600: #c9a84c;
+  --color-gold-500: #d4b45c;
+  --color-gold-400: #dfc478;
+  --color-gold-300: #e8d49a;
+  --color-gold-200: #f0e4bc;
+  --color-gold-100: #f7f0da;
+  --color-gold-50: #fbf7ed;
+
+  /* Accent — Earth Tones */
+  --color-earth-900: #3d2512;
+  --color-earth-800: #5a3619;
+  --color-earth-700: #6b4423;
+  --color-earth-600: #8b5e34;
+  --color-earth-500: #b87333;
+  --color-earth-400: #c98d52;
+  --color-earth-300: #d9a876;
+  --color-earth-200: #e6c49e;
+  --color-earth-100: #f2e0c8;
+  --color-earth-50: #f9f0e4;
+
+  /* Neutral — Sand & Ivory */
+  --color-sand-900: #3d3730;
+  --color-sand-800: #5c5248;
+  --color-sand-700: #7a6e62;
+  --color-sand-600: #998a7a;
+  --color-sand-500: #b5a594;
+  --color-sand-400: #c9bba8;
+  --color-sand-300: #d4c5a9;
+  --color-sand-200: #e2d8c8;
+  --color-sand-100: #ede6da;
+  --color-sand-50: #f5f0e8;
+
+  /* Dark — Charcoal */
+  --color-charcoal-950: #0f0f0f;
+  --color-charcoal-900: #1a1a1a;
+  --color-charcoal-800: #2c2c2c;
+  --color-charcoal-700: #3d3d3d;
+  --color-charcoal-600: #525252;
+  --color-charcoal-500: #6b6b6b;
+  --color-charcoal-400: #8a8a8a;
+  --color-charcoal-300: #a3a3a3;
+  --color-charcoal-200: #c4c4c4;
+  --color-charcoal-100: #e0e0e0;
+  --color-charcoal-50: #f5f5f5;
+
+  /* Semantic */
+  --color-background: #f5f0e8;
+  --color-foreground: #1a1a1a;
+  --color-muted: #7a6e62;
+  --color-border: #e2d8c8;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #f9f7f2;
+
+  /* Brand shortcuts */
+  --color-primary: #1a3a2a;
+  --color-primary-light: #2d5a3f;
+  --color-primary-dark: #0d2818;
+  --color-accent: #c9a84c;
+  --color-accent-light: #d4b45c;
+  --color-accent-dark: #a88735;
 }
 
+/* ---- Tailwind v4 Theme Tokens ---- */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Color palette */
+  --color-forest-50: var(--color-forest-50);
+  --color-forest-100: var(--color-forest-100);
+  --color-forest-200: var(--color-forest-200);
+  --color-forest-300: var(--color-forest-300);
+  --color-forest-400: var(--color-forest-400);
+  --color-forest-500: var(--color-forest-500);
+  --color-forest-600: var(--color-forest-600);
+  --color-forest-700: var(--color-forest-700);
+  --color-forest-800: var(--color-forest-800);
+  --color-forest-900: var(--color-forest-900);
+  --color-forest-950: var(--color-forest-950);
+
+  --color-gold-50: var(--color-gold-50);
+  --color-gold-100: var(--color-gold-100);
+  --color-gold-200: var(--color-gold-200);
+  --color-gold-300: var(--color-gold-300);
+  --color-gold-400: var(--color-gold-400);
+  --color-gold-500: var(--color-gold-500);
+  --color-gold-600: var(--color-gold-600);
+  --color-gold-700: var(--color-gold-700);
+  --color-gold-800: var(--color-gold-800);
+  --color-gold-900: var(--color-gold-900);
+
+  --color-earth-50: var(--color-earth-50);
+  --color-earth-100: var(--color-earth-100);
+  --color-earth-200: var(--color-earth-200);
+  --color-earth-300: var(--color-earth-300);
+  --color-earth-400: var(--color-earth-400);
+  --color-earth-500: var(--color-earth-500);
+  --color-earth-600: var(--color-earth-600);
+  --color-earth-700: var(--color-earth-700);
+  --color-earth-800: var(--color-earth-800);
+  --color-earth-900: var(--color-earth-900);
+
+  --color-sand-50: var(--color-sand-50);
+  --color-sand-100: var(--color-sand-100);
+  --color-sand-200: var(--color-sand-200);
+  --color-sand-300: var(--color-sand-300);
+  --color-sand-400: var(--color-sand-400);
+  --color-sand-500: var(--color-sand-500);
+  --color-sand-600: var(--color-sand-600);
+  --color-sand-700: var(--color-sand-700);
+  --color-sand-800: var(--color-sand-800);
+  --color-sand-900: var(--color-sand-900);
+
+  --color-charcoal-50: var(--color-charcoal-50);
+  --color-charcoal-100: var(--color-charcoal-100);
+  --color-charcoal-200: var(--color-charcoal-200);
+  --color-charcoal-300: var(--color-charcoal-300);
+  --color-charcoal-400: var(--color-charcoal-400);
+  --color-charcoal-500: var(--color-charcoal-500);
+  --color-charcoal-600: var(--color-charcoal-600);
+  --color-charcoal-700: var(--color-charcoal-700);
+  --color-charcoal-800: var(--color-charcoal-800);
+  --color-charcoal-900: var(--color-charcoal-900);
+  --color-charcoal-950: var(--color-charcoal-950);
+
+  /* Semantic colors */
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-muted: var(--color-muted);
+  --color-border: var(--color-border);
+  --color-surface: var(--color-surface);
+  --color-surface-elevated: var(--color-surface-elevated);
+  --color-primary: var(--color-primary);
+  --color-primary-light: var(--color-primary-light);
+  --color-primary-dark: var(--color-primary-dark);
+  --color-accent: var(--color-accent);
+  --color-accent-light: var(--color-accent-light);
+  --color-accent-dark: var(--color-accent-dark);
+
+  /* Typography — Font Families */
+  --font-display: var(--font-playfair);
+  --font-body: var(--font-inter);
+  --font-sans: var(--font-inter);
+
+  /* Typography — Font Sizes (editorial scale) */
+  --text-hero: clamp(3rem, 8vw, 7.5rem);
+  --text-display-lg: clamp(2.5rem, 5vw, 5rem);
+  --text-display: clamp(2rem, 4vw, 3.75rem);
+  --text-display-sm: clamp(1.75rem, 3vw, 2.5rem);
+  --text-heading-lg: clamp(1.5rem, 2.5vw, 2rem);
+  --text-heading: clamp(1.25rem, 2vw, 1.5rem);
+  --text-heading-sm: clamp(1.125rem, 1.5vw, 1.25rem);
+  --text-body-lg: 1.125rem;
+  --text-body: 1rem;
+  --text-body-sm: 0.875rem;
+  --text-caption: 0.75rem;
+
+  /* Typography — Line Heights */
+  --leading-hero: 0.95;
+  --leading-display: 1.05;
+  --leading-heading: 1.2;
+  --leading-body: 1.65;
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+
+  /* Typography — Letter Spacing */
+  --tracking-hero: -0.03em;
+  --tracking-display: -0.02em;
+  --tracking-heading: -0.01em;
+  --tracking-body: 0em;
+  --tracking-wide: 0.08em;
+  --tracking-wider: 0.14em;
+  --tracking-widest: 0.2em;
+
+  /* Typography — Font Weights */
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Spacing Scale */
+  --spacing-px: 1px;
+  --spacing-0: 0px;
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+  --spacing-20: 5rem;
+  --spacing-24: 6rem;
+  --spacing-32: 8rem;
+  --spacing-40: 10rem;
+  --spacing-48: 12rem;
+  --spacing-64: 16rem;
+
+  /* Container Widths */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+  --container-2xl: 1440px;
+  --container-wide: 1600px;
+
+  /* Border Radius */
+  --radius-none: 0px;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+
+  /* Transitions */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+  --duration-slower: 600ms;
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Z-Index Scale */
+  --z-behind: -1;
+  --z-base: 0;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-popover: 500;
+  --z-toast: 600;
+  --z-max: 9999;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ---- Global Base Styles ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-body), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-body);
+  min-height: 100vh;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Selection */
+::selection {
+  background-color: var(--color-forest-200);
+  color: var(--color-forest-950);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-sand-100);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-sand-400);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-sand-500);
+}
+
+/* Image defaults */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Link defaults */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  color: var(--color-foreground);
+}
+
+/* Container utility */
+.container-safari {
+  width: 100%;
+  max-width: var(--container-xl);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--spacing-6);
+  padding-right: var(--spacing-6);
+}
+
+@media (min-width: 768px) {
+  .container-safari {
+    padding-left: var(--spacing-8);
+    padding-right: var(--spacing-8);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-safari {
+    padding-left: var(--spacing-12);
+    padding-right: var(--spacing-12);
+  }
+}
+
+/* Section spacing */
+.section-spacing {
+  padding-top: var(--spacing-20);
+  padding-bottom: var(--spacing-20);
+}
+
+@media (min-width: 768px) {
+  .section-spacing {
+    padding-top: var(--spacing-32);
+    padding-bottom: var(--spacing-32);
+  }
+}
+
+/* Cinematic section — wider */
+.section-cinematic {
+  padding-top: var(--spacing-16);
+  padding-bottom: var(--spacing-16);
+}
+
+@media (min-width: 768px) {
+  .section-cinematic {
+    padding-top: var(--spacing-24);
+    padding-bottom: var(--spacing-24);
+  }
+}
+
+/* Editorial heading styles */
+.heading-hero {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: var(--text-hero);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-hero);
+  letter-spacing: var(--tracking-hero);
+  text-transform: uppercase;
+}
+
+.heading-display {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: var(--text-display);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+}
+
+.heading-section {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: var(--text-heading-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+}
+
+/* Subheading / overline */
+.overline {
+  font-family: var(--font-body), sans-serif;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* Body text variants */
+.body-lead {
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-body);
+  color: var(--color-muted);
+}
+
+.body-small {
+  font-size: var(--text-body-sm);
+  line-height: var(--leading-body);
 }
