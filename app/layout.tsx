@@ -3,6 +3,7 @@ import { Playfair_Display, Inter } from "next/font/google";
 import { Navbar } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { FloatingWhatsApp } from "@/components/whatsapp";
+import { BottomNav } from "@/components/navigation/BottomNav";
 import { SmoothScroll } from "@/components/animations/SmoothScroll";
 import "./globals.css";
 
@@ -86,9 +87,10 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <SmoothScroll>
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 pb-16 lg:pb-0">{children}</main>
           <Footer />
           <FloatingWhatsApp />
+          <BottomNav />
         </SmoothScroll>
 
         <script
